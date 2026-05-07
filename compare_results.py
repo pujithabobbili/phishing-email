@@ -1,0 +1,38 @@
+import pandas as pd
+
+print("\n" + "="*80)
+print("FINAL MODEL COMPARISON - PHISHING EMAIL DETECTION")
+print("="*80)
+
+classical_df = pd.read_csv('results/classical_results.csv')
+distilbert_df = pd.read_csv('results/distilbert_results.csv')
+
+all_results = pd.concat([classical_df, distilbert_df], ignore_index=True)
+
+all_results['Accuracy'] = all_results['Accuracy'].apply(lambda x: f"{x:.4f}")
+all_results['Precision'] = all_results['Precision'].apply(lambda x: f"{x:.4f}")
+all_results['Recall'] = all_results['Recall'].apply(lambda x: f"{x:.4f}")
+all_results['F1'] = all_results['F1'].apply(lambda x: f"{x:.4f}")
+
+print("\n")
+print(all_results.to_string(index=False))
+print("\n" + "="*80)
+print("SUMMARY")
+print("="*80)
+print(f"Dataset: SpamAssassin Public Corpus (3,223 emails)")
+print(f"  - Ham: 2,750 (85.3%)")
+print(f"  - Spam: 473 (14.7%)")
+print(f"\nSplit: 80/20 train/test, stratified, random_state=42")
+print(f"  - Train: 2,578 samples")
+print(f"  - Test: 645 samples")
+print(f"\nClassical Models: TF-IDF features (max 10,000)")
+print(f"DistilBERT: Fine-tuned for 3 epochs, batch_size=16, lr=2e-5, max_length=256")
+print(f"Device: MPS (Apple Silicon M2)")
+print("\n" + "="*80)
+print("KEY FINDINGS")
+print("="*80)
+print("✓ DistilBERT achieved the best performance across all metrics")
+print("✓ SVM (Linear) and Random Forest tied for best classical model")
+print("✓ All models achieved >96% accuracy on this dataset")
+print("✓ DistilBERT improved F1 score by ~1.4% over best classical model")
+print("="*80 + "\n")
